@@ -45,7 +45,7 @@ if __name__=="__main__":
             'children':[{'value':2,'terminal':True},{'value':3,'terminal':True}],
           },
           {
-            'children':[{'value':2,'terminal':True},{'value':3,'terminal':True}],
+            'children':[{'value':5,'terminal':True},{'value':9,'terminal':True}],
           }
         ]
       },

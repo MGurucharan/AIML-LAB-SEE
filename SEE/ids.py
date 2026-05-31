@@ -1,0 +1,54 @@
+class Graph:
+  
+  def __init__(self):
+    self.graph={}
+  
+  def add_edge(self,u,v):
+    if u not in self.graph:
+      self.graph[u]=[]
+    self.graph[u].append(v)
+
+  def dls(self,node,target,depth,visited):
+    if(node==target):
+      return True
+    
+    if(depth<=0):
+      return False
+    
+    visited.add(node)
+    
+    for neighbour in self.graph.get(node,[]):
+      if neighbour not in visited:
+        if self.dls(neighbour,target,depth-1,visited):
+          return True
+    return False
+  
+  def iddfs(self,start,target,max_depth):
+    for depth in range(max_depth+1):
+      visited=set()
+      if self.dls(start,target,depth,visited):
+        print(f"Found at depth {depth}\n")
+        return True
+    return False
+
+g=Graph()
+
+g.add_edge(0, 1) 
+g.add_edge(0, 2) 
+g.add_edge(1, 3) 
+g.add_edge(2, 4) 
+g.add_edge(4, 5) 
+g.add_edge(5, 2)
+
+start=0
+
+target=5
+
+max_depth=5
+
+if(g.iddfs(start,target,max_depth)):
+  print("Target found !\n")
+else:
+  print("Target not found\n")
+
+  
